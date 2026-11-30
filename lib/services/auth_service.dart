@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+
 // Centraliza as operações de autenticação do aplicativo
 class AuthService {
   // instancia acessa a intancia do firebase authentication
@@ -27,5 +28,19 @@ class AuthService {
       email: email,
       password: senha,
     );
+  }
+
+  // Retornar um Fluxo  de mudanças na autenticação
+  // User? indicar que podemos receber
+  // -User: existe um usuario autenticado
+  // -null: não existe um usuario ativo
+  // firebase emite eventos quando o usuario entrar ou sai da sua conta
+  Stream<User?> observarSessao() {
+    return _auth.authStateChanges();
+  }
+
+  // signOut encerra a sessão autenticada neste dispositivo
+  Future<void> sair() async {
+    await _auth.signOut();
   }
 }

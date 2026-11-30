@@ -28,12 +28,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // void _mostrarAviso() {
-  //   ScaffoldMessenger.of(context).showSnackBar(
-  //     const SnackBar(content: Text('Login será implementado na proxima aula')),
-  //   );
-  // }
-
   // Mostrar uma mensagem sem precisar criar outra tela.
   void _avisar(String mensagem) {
     ScaffoldMessenger.of(context)
@@ -110,10 +104,10 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 20),
 
             ElevatedButton(
-              onPressed:_carregando ? null : _entrar,
+              onPressed: _carregando ? null : _entrar,
               child: _carregando
-                   ? const CircularProgressIndicator()
-                   : const Text('Entrar'),
+                  ? const CircularProgressIndicator()
+                  : const Text('Entrar'),
             ),
 
             TextButton(
@@ -125,15 +119,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 );
               },
               child: const Text('Criar conta'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
-                );
-              },
-              child: const Text('Visualizar Home (protótipo)'),
             ),
           ],
         ),

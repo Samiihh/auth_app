@@ -1,23 +1,30 @@
+import 'package:auth_app/services/auth_service.dart';
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Àrea do usuário')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.verified_user, size: 64),
-            const SizedBox(height: 12),
-            Text('Prévia da área autenticada'),
-            Text('A proteção será feita nas proximas aulas'),
-          ],
-        ),
-      ),
-    );
+  State<HomeScreen> createState() => _HomeSreenState();
+}
+
+class _HomeSreenState extends State<HomeScreen> {
+  final _authService = AuthService();
+  bool _saindo = false;
+
+  Future<void> _sair() async {
+    setState(() => _saindo = true;
+
+    try {
+      await _authService.sair();
+    } catch (_) {
+      if(!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Não foi possivel sair.')),
+      );
+    } finally {
+      if (mounted) setState(() => _saindo = false);
+    }
   }
+
 }

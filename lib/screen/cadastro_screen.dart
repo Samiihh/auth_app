@@ -60,9 +60,8 @@ class _CadastroScreenState extends State<CadastroScreen> {
       await _authService.cadastrar(email: email, senha: senha);
 
       if (!mounted) return;
-
-      _avisar('Conta criada com sucesso!');
       Navigator.pop(context);
+      
     } on FirebaseAuthException catch (erro) {
       if (!mounted) return;
       switch (erro.code) {
