@@ -1,20 +1,30 @@
-import 'package:auth_app/screen/login_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:auth_app/screen/login_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+//imports das configurações pelo flutterfire
+import 'package:auth_app/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+// async permite esperar a inicialização antes de abrir o app
+Future<void> main() async {
+  // Prepara o flutter para usar os plugins antes do runApp()
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //Conecta este apelicativo com o projeto firebase configurado
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // so inicializa a interface depois que o firebase estiver pronto
+  runApp(const AuthApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AuthApp extends StatelessWidget {
+  const AuthApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       home: const LoginScreen(),
     );
   }
