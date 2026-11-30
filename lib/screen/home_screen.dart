@@ -1,4 +1,5 @@
 import 'package:auth_app/services/auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -13,18 +14,52 @@ class _HomeSreenState extends State<HomeScreen> {
   bool _saindo = false;
 
   Future<void> _sair() async {
-    setState(() => _saindo = true;
+    // Bloqueia o botão enquanto o firebase não encerra a sessão
+    setState(() => _saindo = true);
 
     try {
+      // Apos o signOut, authStateChanges emite null.
       await _authService.sair();
     } catch (_) {
-      if(!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Não foi possivel sair.')),
-      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Não foi possivel sair.')));
     } finally {
+      // Evitar reconstruir a home ja removida após logout
       if (mounted) setState(() => _saindo = false);
     }
   }
 
+  @override
+  Widget build(BuildContext context) {
+    //currentUser representa a conta autenticada neste momento
+    final User? usuario = FirebaseAuth.instance.currentUser;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Àrea do usuário.')
+      ),
+      body: Center(
+        child: Padding(
+          padding:  const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.verified_user, size: 64),
+              const SizedBox(height: 16),
+              const  Text('Você esta autenticado!'),
+              const SizedBox(height: 8),
+              //?? mostra um texto alternativo caso o email seja null.
+              Text(usuario?.email ?? 'Email não disponivel.'),
+              const SizedBox(height: 24),
+              ElevatedButton.icon(
+                onPressed: _saindo ? null : _sair, 
+                icon: const Icon(Icons.logout),
+                label: Text(_saindo ? 'Saindo...' : 'Sair'),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
