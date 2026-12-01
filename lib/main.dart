@@ -1,13 +1,10 @@
-import 'package:auth_app/screen/home_screen.dart';
-import 'package:auth_app/services/auth_service.dart';
 import 'package:auth_app/widgets/auth_gate.dart';
 import 'package:flutter/material.dart';
-import 'package:auth_app/screen/login_screen.dart';
+
 
 //imports das configurações pelo flutterfire
 import 'package:auth_app/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 // async permite esperar a inicialização antes de abrir o app
 Future<void> main() async {
