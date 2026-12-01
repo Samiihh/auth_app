@@ -1,3 +1,4 @@
+import 'package:auth_app/screen/area_privada_screen.dart';
 import 'package:auth_app/services/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -30,32 +31,41 @@ class _HomeSreenState extends State<HomeScreen> {
     }
   }
 
+  void _abrirAreaPrivada() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AreaPrivadaScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     //currentUser representa a conta autenticada neste momento
     final User? usuario = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Àrea do usuário.')
-      ),
+      appBar: AppBar(title: const Text('AuthApp - Home')),
       body: Center(
         child: Padding(
-          padding:  const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.verified_user, size: 64),
               const SizedBox(height: 16),
-              const  Text('Você esta autenticado!'),
+              Text('Bem-Vindo, ${usuario?.email ?? 'usuário'}!'),
               const SizedBox(height: 8),
               //?? mostra um texto alternativo caso o email seja null.
-              Text(usuario?.email ?? 'Email não disponivel.'),
-              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: _abrirAreaPrivada,
+                child: const Text('Abrir Area Prinvada'),
+              ),
+              const SizedBox(height: 12),
               ElevatedButton.icon(
-                onPressed: _saindo ? null : _sair, 
+                onPressed: _saindo ? null : _sair,
                 icon: const Icon(Icons.logout),
                 label: Text(_saindo ? 'Saindo...' : 'Sair'),
-              )
+              ),
             ],
           ),
         ),
