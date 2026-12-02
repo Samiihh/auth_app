@@ -71,8 +71,9 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
 
   @override
   Widget build(BuildContext context) {
+    final editando = widget.tarefa != null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Nova Tarefa')),
+      appBar: AppBar(title: Text(editando ? 'Editar Tarefa' : 'Nova Tarefa')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -93,6 +94,16 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
                 decoration: const InputDecoration(labelText: 'Descricao'),
                 maxLines: 3,
               ),
+              const SizedBox(height: 20),
+
+              if (editando)
+                SwitchListTile(
+                  title: const Text('Tarefa concluída'),
+                  value: _concluida,
+                  onChanged: _salvando
+                      ? null
+                      : (valor) => setState(() => _concluida = valor),
+                ),
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: _salvando ? null : _salvar,
