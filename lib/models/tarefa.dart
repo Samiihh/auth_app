@@ -24,7 +24,7 @@ class Tarefa {
     return Tarefa(
       id: documento.id,
       titulo: dados['titulo'] as String? ?? '',
-      descricao: dados['descricao'] as String? ?? '',
+      descricao: dados['descicao'] as String? ?? '',
       concluida: dados['concluida'] as bool? ?? false,
       // Timestamp é o tipo de data usado no Firestore
       criadoEm: data is Timestamp ? data.toDate() : null,

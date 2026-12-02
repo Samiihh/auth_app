@@ -49,4 +49,28 @@ class TarefaService {
       return foto.docs.map((doc) => Tarefa.fromDocument(doc)).toList();
     });
   }
+
+  // UPDATE: doc(id) encontra a tarefa.
+  Future<void> atualizar({
+    required String id,
+    required String titulo,
+    required String descricao,
+    required bool concluida,
+  }) async {
+    final tituloLimpo = titulo.trim();
+    if (tituloLimpo.isEmpty) {
+      throw ArgumentError('Informe um titulo.');
+    }
+
+    await _tarefasDoUsuario().doc(id).update({
+      'titulo': tituloLimpo,
+      'descricao': descricao,
+      'concluida': concluida,
+      // criadoEm não é modificado: preservamos a data original
+    });
+  }
+
+  Future<void> excluir(String id) async {
+    await _tarefasDoUsuario().doc(id).delete();
+  }
 }

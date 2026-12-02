@@ -72,6 +72,8 @@ class _TarefasScreenState extends State<TarefasScreen> {
             itemCount: tarefas.length,
             itemBuilder: (context, indice) {
               final tarefa = tarefas[indice];
+              debugPrint('Titulo: ${tarefa.titulo}');
+              debugPrint('Descrição: ${tarefa.descricao}');
               return ListTile(
                 leading: const Icon(Icons.task_alt),
                 title: Text(tarefa.titulo),
