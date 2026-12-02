@@ -1,8 +1,10 @@
+import 'package:auth_app/models/tarefa.dart';
 import 'package:auth_app/services/tarefa_service.dart';
 import 'package:flutter/material.dart';
 
 class TarefaFormSecreen extends StatefulWidget {
-  const TarefaFormSecreen({super.key});
+  final Tarefa? tarefa;
+  const TarefaFormSecreen({super.key, this.tarefa});
 
   @override
   State<TarefaFormSecreen> createState() => _TarefaFormScreenState();
@@ -13,7 +15,19 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
   final _titulo = TextEditingController();
   final _descricao = TextEditingController();
   final _servico = TarefaService();
+  bool _concluida = false;
   bool _salvando = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final tarefa = widget.tarefa;
+    if (tarefa != null) {
+      _titulo.text = tarefa.titulo;
+      _descricao.text = tarefa.descricao;
+      _concluida = tarefa.concluida;
+    }
+  }
 
   @override
   void dispose() {
