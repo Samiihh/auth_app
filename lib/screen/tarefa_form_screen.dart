@@ -18,6 +18,7 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
   bool _concluida = false;
   bool _salvando = false;
 
+  // suporte para edição, assim conseguimos iniciar com os dados na hora de editar
   @override
   void initState() {
     super.initState();
@@ -42,10 +43,19 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
     setState(() => _salvando = true);
 
     try {
-      await _servico.cadastrar(
-        titulo: _titulo.text,
-        descricao: _descricao.text,
-      );
+      if (widget.tarefa == null) {
+        await _servico.cadastrar(
+          titulo: _titulo.text,
+          descricao: _descricao.text,
+        );
+      } else {
+        await _servico.atualizar(
+          id: widget.tarefa!.id,
+          titulo: _titulo.text,
+          descricao: _descricao.text,
+          concluida: _concluida,
+        );
+      }
       if (!mounted) return;
       // Retorna a lista; snapshots mostrara a nova tarefa
       Navigator.pop(context);
