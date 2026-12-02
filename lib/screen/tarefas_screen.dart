@@ -1,4 +1,5 @@
 import 'package:auth_app/models/tarefa.dart';
+import 'package:auth_app/screen/tarefa_form_screen.dart';
 import 'package:auth_app/services/tarefa_service.dart';
 import 'package:flutter/material.dart';
 
@@ -21,9 +22,10 @@ class _TarefasScreenState extends State<TarefasScreen> {
   }
 
   void _abrirCadastro() {
+    debugPrint('Clicou no botão cadastra!');
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const TarefasScreen()),
+      MaterialPageRoute(builder: (_) => const TarefaFormSecreen()),
     );
   }
 
@@ -38,18 +40,21 @@ class _TarefasScreenState extends State<TarefasScreen> {
       ),
 
       // StreamBuilder é um widget que escuta um fluxo de dados e reconstroi parte da interface quando recebe atualização
-      body: StreamBuilder(
+      body: StreamBuilder<List<Tarefa>>(
         // stream recebe os dados que serão monitorados
         stream: _tarefas,
         builder: (context, snapshot) {
+          debugPrint('Estado: ${snapshot.connectionState}');
+          debugPrint('tem dados: ${snapshot.hasData}');
+          debugPrint('tem erro: ${snapshot.hasError}');
+          debugPrint('Dados: ${snapshot.data}');
           // Verificar se houve erro e apresentar mensagem para o usuario
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Não foi possivel carregar tarefas.'),
-            );
+            debugPrint('ERRO FIRESTORE: ${snapshot.error}');
+            return Center(child: Text('Erro: ${snapshot.error}'));
           }
           // verifica se os dados foram recebidos
-          if (snapshot.hasData) {
+          if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -57,12 +62,12 @@ class _TarefasScreenState extends State<TarefasScreen> {
           // O perador ! depois do data afirmar que o valor não é nulo
           final tarefas = snapshot.data!;
 
-          // verifica  se a lista não esta vazia 
+          // verifica  se a lista não esta vazia
           if (tarefas.isEmpty) {
             return const Center(child: Text('Nenhuma tarefa cadastrada.'));
           }
 
-          // Contruimos a lista com os dados 
+          // Contruimos a lista com os dados
           return ListView.builder(
             itemCount: tarefas.length,
             itemBuilder: (context, indice) {

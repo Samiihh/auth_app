@@ -67,7 +67,7 @@ class _TarefaFormScreenState extends State<TarefaFormSecreen> {
               TextFormField(
                 controller: _descricao,
                 decoration: const InputDecoration(labelText: 'Descricao'),
-                maxLength: 3,
+                maxLines: 3,
               ),
               const SizedBox(height: 20),
               ElevatedButton(

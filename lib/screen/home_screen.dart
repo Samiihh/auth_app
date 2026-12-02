@@ -1,4 +1,5 @@
 import 'package:auth_app/screen/area_privada_screen.dart';
+import 'package:auth_app/screen/tarefas_screen.dart';
 import 'package:auth_app/services/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,14 @@ class _HomeSreenState extends State<HomeScreen> {
     );
   }
 
+  void _abrirTarefas() {
+    
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const TarefasScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     //currentUser representa a conta autenticada neste momento
@@ -54,7 +63,12 @@ class _HomeSreenState extends State<HomeScreen> {
               const Icon(Icons.verified_user, size: 64),
               const SizedBox(height: 16),
               Text('Bem-Vindo, ${usuario?.email ?? 'usuário'}!'),
-              const SizedBox(height: 8),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: _abrirTarefas,
+                child: const Text('Minhas Tarefas.'),
+              ),
+              const SizedBox(height: 12),
               //?? mostra um texto alternativo caso o email seja null.
               ElevatedButton(
                 onPressed: _abrirAreaPrivada,
