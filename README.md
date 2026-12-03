@@ -6,6 +6,19 @@ O AuthApp é um aplicativo para estudar como conectar o Flutter ao Firebase. Nel
 
 ---
 
+## 🌱 Evolução do projeto
+
+O AuthApp foi desenvolvido em duas etapas, cada uma em sua própria branch.
+
+| Branch | O que foi desenvolvido |
+| --- | --- |
+| [`main`](https://github.com/Samiihh/auth_app/tree/main) | Primeira etapa, com um fluxo simples de autenticação. Você pode criar uma conta, entrar com e-mail e senha, ver o e-mail na tela do usuário e sair. |
+| [`aula2`](https://github.com/Samiihh/auth_app/tree/aula2) | Segunda etapa, que reaproveita o fluxo de autenticação, organiza a seleção da tela inicial no widget `AuthGate` e adiciona uma área privada e o gerenciamento de tarefas com Cloud Firestore. |
+
+Comece pela `main` para acompanhar o fluxo de autenticação. Depois, explore a `aula2` para ver como a sessão identifica o usuário e como suas tarefas são criadas, listadas, editadas e excluídas.
+
+As funcionalidades, a estrutura e a configuração do Firestore apresentadas neste README correspondem à branch `aula2`. Para executar a versão inicial, selecione a `main` e siga os passos de configuração do Flutter e do Firebase Authentication.
+
 ## 🎯 Objetivos de aprendizagem
 
 - Inicializar o Firebase antes de abrir a interface.
@@ -124,6 +137,7 @@ Você vai precisar do Git, do Flutter com um Dart compatível com `^3.13.4` e da
 ```bash
 git clone https://github.com/Samiihh/auth_app.git
 cd auth_app
+git switch aula2
 flutter doctor
 flutter pub get
 ```
