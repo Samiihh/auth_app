@@ -481,10 +481,3 @@ flutter test
 - Revise provedores, regras e configurações Firebase antes de publicar um app real.
 - Use projetos Firebase separados quando houver ambientes de desenvolvimento e produção.
 
-## Perguntas para estudo
-
-1. Por que `LoginScreen` precisa ser um `StatefulWidget`?
-2. Qual é a diferença entre `Future<UserCredential>` e `Stream<User?>`?
-3. Por que os controladores são liberados em `dispose()`?
-4. Onde cada código de erro do Firebase é tratado?
-5. Como adicionar recuperação de senha mantendo a separação entre tela e serviço?
