@@ -1,45 +1,55 @@
+// =============================================================================
+// ARQUIVO: auth_service.dart
+// RESPONSABILIDADE: concentrar a comunicação com o Firebase Authentication.
+//
+// Oferece criar conta, entrar, observar a sessão e sair. As telas chamam
+// estes métodos e ficam responsáveis pela interface e mensagens ao usuário.
+// =============================================================================
+
 import 'package:firebase_auth/firebase_auth.dart';
 
-// Centraliza as operações de autenticação do aplicativo
+/// Serviço de autenticação reutilizado pelas diferentes telas.
 class AuthService {
-  // instancia acessa a intancia do firebase authentication
+  // Esta instância dá acesso ao Firebase Authentication configurado no app.
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  // Future<UserCredential> representa uma resposta assincrona
-  // O firebase retorna informações sobre a conta criada.
+  /// Cria uma conta usando os parâmetros obrigatórios email e senha.
+  /// Future<UserCredential> representa uma resposta assíncrona que contém
+  /// informações sobre a conta criada. Se falhar, a exceção chega à tela.
   Future<UserCredential> cadastrar({
     required String email,
     required String senha,
   }) async {
-    // firebase cria uma conta usandp email e senha
+    // required obriga quem chama o método a fornecer os parâmetros nomeados.
+    // A senha é enviada ao Firebase, e o serviço não a salva por conta própria.
     return await _auth.createUserWithEmailAndPassword(
       email: email,
       password: senha,
     );
   }
 
-  // Faz o login com conta ja criada
+  /// Autentica uma conta existente usando e-mail e senha.
+  /// Retorna UserCredential em caso de sucesso.
   Future<UserCredential> entrar({
     required String email,
     required String senha,
   }) async {
-    // Se as credenciais estiver invalida lança uma execeção
+    // Credenciais inválidas fazem o Firebase lançar uma exceção.
     return await _auth.signInWithEmailAndPassword(
       email: email,
       password: senha,
     );
   }
 
-  // Retornar um Fluxo  de mudanças na autenticação
-  // User? indicar que podemos receber
-  // -User: existe um usuario autenticado
-  // -null: não existe um usuario ativo
-  // firebase emite eventos quando o usuario entrar ou sai da sua conta
+  /// Retorna um Stream, ou seja, uma sequência de eventos ao longo do tempo.
+  /// User? pode ser um usuário autenticado ou null (sem sessão ativa).
+  /// O StreamBuilder usa os eventos para decidir entre LoginScreen e HomeScreen.
   Stream<User?> observarSessao() {
     return _auth.authStateChanges();
   }
 
-  // signOut encerra a sessão autenticada neste dispositivo
+  /// Encerra a sessão autenticada neste dispositivo, sem excluir a conta.
+  /// Future<void> indica que esperamos a operação, mas não recebemos dados.
   Future<void> sair() async {
     await _auth.signOut();
   }
